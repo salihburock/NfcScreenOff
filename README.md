@@ -6,6 +6,9 @@
 Xposed module that brings back screen-off card emulation for
 [Card Emulator Pro](https://play.google.com/store/apps/details?id=com.yuanwofei.cardemulator.pro) on Android 17.
 
+> **Not maintained.** Made for my own phone and shared as-is in case someone has a
+> similar setup. Only tested on the device below. Likely works on other AOSP-based Android 17 ROMs; not needed on Android 16 and older, where Card Emulator's own hook still works.
+
 ## Requirements
 
 - Android 17
