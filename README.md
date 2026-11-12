@@ -7,7 +7,9 @@ Xposed module that brings back screen-off card emulation for
 [Card Emulator Pro](https://play.google.com/store/apps/details?id=com.yuanwofei.cardemulator.pro) on Android 17.
 
 > **Not maintained.** Made for my own phone and shared as-is in case someone has a
-> similar setup. Only tested on the device below. Likely works on other AOSP-based Android 17 ROMs; not needed on Android 16 and older, where Card Emulator's own hook still works.
+> similar setup. On the device below the hook is verified (with the screen off the NFC stack stays
+> in `ON_UNLOCKED`), but card emulation itself hasn't been tried against a reader yet.
+> Likely works on other AOSP-based Android 17 ROMs; not needed on Android 16 and older, where Card Emulator's own hook still works.
 
 ## Requirements
 
@@ -35,7 +37,7 @@ app still works.
 
 ## Tested on
 
-Poco X3 NFC, Project Infinity-X 4.2 (Android 17), Vector 2.2
+Hook only (see above): Poco X3 NFC, Project Infinity-X 4.2 (Android 17), Vector 2.2
 
 ## Build
 
