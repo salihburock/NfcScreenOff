@@ -1,23 +1,46 @@
 # NfcScreenOff
 
-LSPosed/Xposed module that brings back screen-off card emulation for
+[![Build](https://github.com/salihburock/NfcScreenOff/actions/workflows/build.yml/badge.svg)](https://github.com/salihburock/NfcScreenOff/actions/workflows/build.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+Xposed module that brings back screen-off card emulation for
 [Card Emulator Pro](https://play.google.com/store/apps/details?id=com.yuanwofei.cardemulator.pro) on Android 17.
 
+## Requirements
+
+- Android 17
+- LSPosed / Vector (Xposed API 93+)
+- Card Emulator Pro with "work with screen off" enabled
+
+## Install
+
+1. Install the APK from Releases (or build it, see below).
+2. Enable it in the LSPosed/Vector manager. Scope: `com.android.nfc` (pre-selected).
+3. Reboot.
+
+## How it works
+
 Card Emulator Pro's own hook looks up `NfcService.MSG_APPLY_SCREEN_STATE` and the
-`ScreenStateHelper` constants by name. On Android 17 those got inlined, so the hook
-fails and the NFC controller stops listening when the screen turns off. This module
-does the same thing with the values hard-coded: any screen state below
-`ON_LOCKED` is reported to the NFC stack as `ON_UNLOCKED`.
+`ScreenStateHelper` constants by name. On Android 17 those got inlined, so its hook
+fails and the NFC controller stops listening when the screen turns off.
 
-It follows Card Emulator's own toggle, `/data/nfc/enable_nfc_screen_off`, so the
-switch in the app still works.
+This module hooks `NfcService.sendMessage(int, Object)` and
+`NfcService$ApplyRoutingTask.doInBackground(Integer[])` with the values hard-coded:
+any screen state below `ON_LOCKED` is reported as `ON_UNLOCKED`. It follows Card
+Emulator's own toggle file, `/data/nfc/enable_nfc_screen_off`, so the switch in the
+app still works.
 
-**Scope:** `com.android.nfc`
+## Tested on
 
-Tested on Project Infinity-X 4.2 (Android 17), Poco X3 NFC, Vector 2.2.
+Poco X3 NFC, Project Infinity-X 4.2 (Android 17), Vector 2.2
 
 ## Build
 
-Plain SDK tools, no Gradle. Needs build-tools 36 and platform 36 under `~/Android/Sdk`.
+Plain SDK tools, no Gradle. Needs JDK 11+ and an Android SDK with build-tools and a
+platform installed (`$ANDROID_HOME`, default `~/Android/Sdk`).
 
     ./build.sh
+
+## License
+
+[MIT](LICENSE)
